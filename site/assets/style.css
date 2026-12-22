@@ -269,6 +269,33 @@ kbd {
   overflow-wrap: anywhere;
 }
 
+/* 指令與複製圖示並排；按鈕放在 <pre> 外面，手動選取指令時才不會選到圖示 */
+.install-row { display: flex; gap: 6px; align-items: stretch; }
+.install-row .install-code { flex: 1; min-width: 0; }
+
+.copy-btn {
+  flex: none;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--t-lead);
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.16s var(--ease), background 0.16s var(--ease);
+}
+.copy-btn:hover { background: #262a30; color: var(--accent); }
+.copy-btn[data-copied] { color: var(--accent); }
+
+/* 複製圖示用 Unicode 字元；複製成功後暫時換成打勾 */
+.copy-icon { display: inline-block; min-width: 1.1em; text-align: center; }
+.copy-icon::before { content: "⧉"; }
+[data-copied] > .copy-icon::before { content: "✓"; }
+
 /* 每條安裝指令前的小標籤（zsh · macOS、Linux / PowerShell 7 · Windows） */
 .install-os {
   font-size: var(--t-small);

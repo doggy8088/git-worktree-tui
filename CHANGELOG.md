@@ -4,6 +4,10 @@
 
 ## [未發布]
 
+### 新增
+
+- 官方網站的每條安裝指令旁都有複製圖示（Unicode 字元 `⧉`），複製成功後會暫時換成 `✓`。
+
 ## [0.2.1] - 2026-11-19
 
 zsh 版補上 PowerShell 版 code review 找到的五個問題（[roadmap 原本的 5a](https://github.com/doggy8088/git-worktree-tui/blob/v0.2.0/docs/roadmap.md)），

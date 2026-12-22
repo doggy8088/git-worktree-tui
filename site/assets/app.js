@@ -438,6 +438,14 @@
   /* --- 複製 -------------------------------------------------------------- */
 
   var states = Array.prototype.slice.call(document.querySelectorAll('[data-copy-state]'));
+  var copyTimer = 0;
+
+  // 整頁只留最後一次複製的回饋：按鈕的打勾與狀態列一起清掉
+  function clearCopied() {
+    window.clearTimeout(copyTimer);
+    document.querySelectorAll('[data-copied]').forEach(function (el) { el.removeAttribute('data-copied'); });
+    states.forEach(function (el) { el.textContent = ''; });
+  }
 
   document.querySelectorAll('[data-copy]').forEach(function (button, index) {
     button.addEventListener('click', function () {
@@ -464,14 +472,16 @@
 
       function done(ok) {
         if (!status) return;
+        clearCopied();
         if (ok) {
+          button.setAttribute('data-copied', '');
           status.textContent = '已複製，貼到終端機就好。';
         } else {
           status.textContent = selectCommand()
             ? '已選取指令，按 Command-C 或 Ctrl-C 複製。'
             : '請手動選取上方的指令複製。';
         }
-        window.setTimeout(function () { status.textContent = ''; }, 5000);
+        copyTimer = window.setTimeout(clearCopied, 5000);
       }
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
